@@ -1,0 +1,246 @@
+/* 北堤交班单：现场单手可读，签收按钮大、状态一眼可辨。 */
+.handover-grid {
+  display: grid;
+  gap: 12px;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fbe3c8;
+  color: #7a3d00;
+}
+.badge[data-online="true"] {
+  background: #d9ecd8;
+  color: #175c37;
+}
+.badge[data-busy="true"] {
+  background: #dbe6f7;
+  color: #1f3f7a;
+}
+.round-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7faf6;
+  margin-bottom: 12px;
+}
+.round-line strong {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.round-line span {
+  font-size: 17px;
+}
+.point-list {
+  display: grid;
+  gap: 8px;
+}
+.point-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+.point-row .point-title {
+  font-weight: 700;
+}
+.point-row .point-meta {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.point-row[data-kind="复查未完成"] {
+  border-left: 4px solid #c2761a;
+}
+.point-row[data-kind="未到场"] {
+  border-left: 4px solid #a22b28;
+}
+.point-row[data-kind="复查待领用"] {
+  border-left: 4px solid #2d6f9e;
+}
+.point-row[data-done="true"] {
+  border-left: 4px solid #2f7d43;
+  background: #f4faf4;
+}
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf2ef;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.tag.warn {
+  background: #fdeccf;
+  color: #7a3d00;
+}
+.tag.danger {
+  background: #fbe0de;
+  color: #8c211e;
+}
+.tag.ok {
+  background: #dcefdc;
+  color: #1d5c2c;
+}
+.minute-big {
+  font:
+    700 24px/1.2 "IBM Plex Mono",
+    monospace;
+  letter-spacing: -0.02em;
+}
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  min-width: 132px;
+}
+.action-stack button {
+  min-height: 42px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.action-stack button.secondary {
+  background: #edf2ef;
+}
+.action-stack button.danger {
+  background: #a22b28;
+}
+.sheet-box {
+  border: 2px solid #166554;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fbfdf9;
+}
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.sheet-head .sheet-id {
+  font:
+    600 13px/1.4 "IBM Plex Mono",
+    monospace;
+  color: var(--muted);
+}
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sheet-actions button {
+  flex: 1 1 180px;
+}
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.sign-grid .sign-cell {
+  border: 1px dashed #9eafa4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--muted);
+  background: #fff;
+}
+.sign-grid .sign-cell strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+.clear-state {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 0;
+}
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.query-block {
+  margin-top: 12px;
+}
+.query-block h3 {
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 14px;
+}
+.kv dt {
+  color: var(--muted);
+}
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sync-log {
+  font:
+    12px/1.7 "IBM Plex Mono",
+    monospace;
+  background: #122c26;
+  color: #dcefe2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sync-log:empty {
+  display: none;
+}
+.confirm-text {
+  width: 100%;
+}
+@media (max-width: 520px) {
+  .point-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .action-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .action-stack button {
+    flex: 1 1 45%;
+  }
+}
+
+.earlier-sheets {
+  margin-top: 14px;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.earlier-sheets h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+.earlier-sheets .sheet-id {
+  font-size: 12px;
+  margin-bottom: 4px;
+}

@@ -1,10 +1,14 @@
 const prefix = `field-notebook:${self.registration.scope}:`;
-const cacheName = prefix + "a626b2a543523bc9";
+const cacheName = prefix + "handover-v3";
 const assets = [
   "./index.html",
+  "./handover.html",
   "./desk.css",
+  "./handover.css",
   "./main.js",
   "./client.js",
+  "./handover.js",
+  "./handover-core.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
